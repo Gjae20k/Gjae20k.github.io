@@ -26,7 +26,7 @@ export default function Contact() {
   const validate = () => {
     const next = {};
     if (!values.name.trim()) next.name = "Please tell me your name.";
-    if (!values.email.trim()) next.email = "An email address is required.";
+    if (!values.email.trim()) next.email = "Please add your email so I can reply.";
     else if (!EMAIL_PATTERN.test(values.email.trim())) next.email = "That email address looks incomplete.";
     if (values.message.trim().length < 12) next.message = "A sentence or two, please (at least 12 characters).";
     return next;
@@ -151,6 +151,7 @@ export default function Contact() {
                     name="name"
                     type="text"
                     autoComplete="name"
+                    required
                     value={values.name}
                     onChange={updateField("name")}
                     aria-invalid={Boolean(errors.name)}
@@ -167,13 +168,14 @@ export default function Contact() {
 
                 <div>
                   <label htmlFor="contact-email" className="mb-2 block text-xs font-medium text-zinc-400">
-                    Email
+                    Email <span className="text-zinc-600">(required, replies go here)</span>
                   </label>
                   <input
                     id="contact-email"
                     name="email"
                     type="email"
                     autoComplete="email"
+                    required
                     value={values.email}
                     onChange={updateField("email")}
                     aria-invalid={Boolean(errors.email)}
@@ -212,6 +214,7 @@ export default function Contact() {
                   id="contact-message"
                   name="message"
                   rows={5}
+                  required
                   value={values.message}
                   onChange={updateField("message")}
                   aria-invalid={Boolean(errors.message)}
