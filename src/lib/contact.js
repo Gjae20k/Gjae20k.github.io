@@ -6,11 +6,16 @@
  * is chosen in `profile.contact` (src/data/profile.js).
  *
  * Providers:
- *  - "formsubmit" (default) https://formsubmit.co/ajax/<email>
- *      No account and no key. The first submission sends an activation email
- *      to the owner; messages are delivered after that link is clicked.
- *  - "web3forms"  https://api.web3forms.com/submit   (needs `accessKey`)
- *  - "formspree"  https://formspree.io/f/<formId>    (endpoint is the config URL)
+ *  - "web3forms" (default) https://api.web3forms.com/submit  (needs `accessKey`)
+ *      Free, no account. The key arrives by email from web3forms.com.
+ *  - "formspree"  https://formspree.io/f/<formId>   (endpoint is the config URL)
+ *  - "formsubmit" https://formsubmit.co/ajax/<email>
+ *      No key, but it needs a one time activation and it hung on every request
+ *      during testing (25 s, no answer), so do not use it as the default.
+ *
+ * The body is sent form-encoded, which the browser can post without a CORS
+ * preflight. A 12 second timeout means a silent service cannot leave the
+ * button spinning forever.
  *
  * Returns { ok: true } or { ok: false, message } and never throws.
  */
@@ -18,6 +23,7 @@ import { profile } from "../data/profile.js";
 
 const FORMSUBMIT_BASE = "https://formsubmit.co/ajax";
 const WEB3FORMS_URL = "https://api.web3forms.com/submit";
+const TIMEOUT_MS = 12000;
 
 const fallback = "The form could not send your message.";
 
@@ -32,7 +38,7 @@ function readBody(raw) {
 }
 
 export function contactProvider() {
-  return profile.contact?.provider || "formsubmit";
+  return profile.contact?.provider || "web3forms";
 }
 
 export function contactIsConfigured() {
@@ -80,11 +86,19 @@ export async function sendContactMessage({ name, email, subject, message }) {
     };
   }
 
+  const body = new URLSearchParams(
+    Object.entries(payload).map(([key, value]) => [key, String(value ?? "")]),
+  );
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
   try {
     const response = await fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
+      // Form encoded is a CORS safe request type, so no preflight round trip.
+      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+      body,
+      signal: controller.signal,
     });
     const raw = await response.text();
 
@@ -103,7 +117,12 @@ export async function sendContactMessage({ name, email, subject, message }) {
     }
 
     return { ok: true };
-  } catch {
+  } catch (error) {
+    if (error?.name === "AbortError") {
+      return { ok: false, message: "The form service did not answer in time." };
+    }
     return { ok: false, message: "Check your connection and try again." };
+  } finally {
+    clearTimeout(timer);
   }
 }

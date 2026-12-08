@@ -5,7 +5,7 @@ import Reveal from "../components/Reveal.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
 import SocialLinks from "../components/SocialLinks.jsx";
 import { profile } from "../data/profile.js";
-import { sendContactMessage } from "../lib/contact.js";
+import { contactIsConfigured, sendContactMessage } from "../lib/contact.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
@@ -13,7 +13,7 @@ const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 export default function Contact() {
   const [values, setValues] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | mailto | error
   const [errorText, setErrorText] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -37,6 +37,18 @@ export default function Contact() {
     const nextErrors = validate();
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
+
+    // No key yet: hand the message to the visitor's mail app instead of
+    // pointing at a service that would reject it.
+    if (!contactIsConfigured()) {
+      const subject = values.subject.trim() || `Portfolio enquiry from ${values.name.trim()}`;
+      const body = `Name: ${values.name.trim()}\nEmail: ${values.email.trim()}\n\n${values.message.trim()}`;
+      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
+        subject,
+      )}&body=${encodeURIComponent(body)}`;
+      setStatus("mailto");
+      return;
+    }
 
     // The message is posted to a form service that forwards it to my inbox.
     setStatus("sending");
@@ -228,6 +240,15 @@ export default function Contact() {
                 {status === "sent" ? (
                   <p className="text-xs text-emerald-300">
                     Thanks, your message was sent. I&rsquo;ll get back to you soon.
+                  </p>
+                ) : null}
+                {status === "mailto" ? (
+                  <p className="text-xs text-emerald-300">
+                    Your email app should open now. If it didn&rsquo;t, write to{" "}
+                    <a href={`mailto:${profile.email}`} className="underline underline-offset-2">
+                      {profile.email}
+                    </a>
+                    .
                   </p>
                 ) : null}
                 {status === "error" ? (

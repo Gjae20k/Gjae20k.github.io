@@ -231,9 +231,11 @@ node scripts/make-resume-pdf.mjs
 
 GitHub Pages serves static files only, so the form posts to a form service. The service forwards the name, the visitor's email address, the subject and the message to `profile.email`. The code lives in `src/lib/contact.js`.
 
-Default provider is [FormSubmit](https://formsubmit.co): no account and no key. Send the form once from the live site, open the activation email that arrives at `profile.email`, click the link, and later submissions are delivered.
+The default provider is [Web3Forms](https://web3forms.com): free, no account. Enter `profile.email` on their site, copy the access key they email you, and paste it into `profile.contact.accessKey`. Until a key is present the form opens the visitor's email app instead of failing.
 
-To switch to [Formspree](https://formspree.io) (or Web3Forms), set:
+A working demo of why the default matters: [FormSubmit](https://formsubmit.co) needs no key, but during testing its endpoint never answered (curl timed out at 25 seconds with and without a browser origin), which left the button on "Sending". It is still selectable, just not the default.
+
+To switch to [Formspree](https://formspree.io) or FormSubmit, set:
 
 ```js
 // src/data/profile.js

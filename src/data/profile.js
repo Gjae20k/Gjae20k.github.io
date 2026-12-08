@@ -70,15 +70,17 @@ export const profile = {
    * Contact form delivery.
    *
    * `provider` picks the form service that forwards submissions to `email`:
-   *  - "formsubmit": formsubmit.co, no account or key. The first submission
-   *    emails an activation link to `email`; delivery starts after it is clicked.
-   *  - "web3forms": api.web3forms.com, paste the access key into `accessKey`.
+   *  - "web3forms": api.web3forms.com, free, paste the access key from
+   *    web3forms.com into `accessKey`. This is the default.
    *  - "formspree": put your form URL (https://formspree.io/f/xxxxxxx) in `endpoint`.
+   *  - "formsubmit": no key, but it needs a one time activation email and it
+   *    hung on every request during testing, so it is not the default.
    *
-   * Leave `endpoint` empty to use the provider default. See src/lib/contact.js.
+   * With no usable key or endpoint the form falls back to opening the visitor's
+   * email app, so the site never shows a dead end. See src/lib/contact.js.
    */
   contact: {
-    provider: "formsubmit",
+    provider: "web3forms",
     endpoint: "",
     accessKey: "",
   },
