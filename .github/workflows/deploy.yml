@@ -21,21 +21,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        # Pinned to the v4 commit, not the moving tag.
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           # Nothing in the build needs the workflow token, so don't leave it
           # sitting in .git/config for later steps.
           persist-credentials: false
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Bun
+        # Pinned to the v2 commit. The version matches the lockfile in the repo.
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
-          node-version: 22
+          bun-version: "1.4.2"
 
       - name: Install dependencies
-        # `npm install` works with or without a committed lockfile.
-        # Once package-lock.json is committed you can switch this to `npm ci`.
-        run: npm install --no-audit --no-fund
+        # bun.lock is committed, so this install is reproducible and fails if the
+        # manifest and the lockfile disagree.
+        run: bun install --frozen-lockfile
 
       - name: Resolve GitHub Pages base path
         id: base
@@ -50,7 +52,7 @@ jobs:
           echo "Building with base path: $base"
 
       - name: Build site
-        run: npm run build
+        run: bun run build
         env:
           BASE_PATH: ${{ steps.base.outputs.path }}
 
@@ -58,14 +60,14 @@ jobs:
         run: cp dist/index.html dist/404.html
 
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
         with:
           # Turn Pages on with the "GitHub Actions" source the first time,
           # so nobody has to flip the setting by hand.
           enablement: true
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: dist
 
@@ -78,4 +80,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

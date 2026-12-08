@@ -1,0 +1,65 @@
+name: Site watchdog
+
+# Checks the live site every Monday. If a check fails, GitHub sends the failure
+# email to the repository owner, which is the alert.
+#
+# What it cannot check: whether the form service actually delivers a message.
+# Testing delivery means sending real mail, so that stays a manual check.
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Home page answers with 200
+        run: |
+          code=$(curl -sS -o /tmp/home.html -w "%{http_code}" https://gjae20k.github.io/)
+          echo "status: $code"
+          test "$code" = "200"
+
+      - name: Home page is the built app, not source files
+        run: |
+          grep -q 'id="root"' /tmp/home.html
+          grep -q 'assets/index-.*\.js' /tmp/home.html
+          if grep -q '/src/main.jsx' /tmp/home.html; then
+            echo "::error::The site is serving raw source. Pages build_type may have reverted."
+            exit 1
+          fi
+
+      - name: Built script and stylesheet load
+        run: |
+          for path in $(grep -oE 'assets/[a-zA-Z0-9._-]+\.(js|css)' /tmp/home.html | sort -u); do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "https://gjae20k.github.io/$path")
+            echo "$path -> $code"
+            test "$code" = "200"
+          done
+
+      - name: Resume, portrait, robots and sitemap answer with 200
+        run: |
+          for path in resume.pdf images/profile.webp robots.txt sitemap.xml; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "https://gjae20k.github.io/$path")
+            echo "$path -> $code"
+            test "$code" = "200"
+          done
+
+      - name: Form service is reachable
+        run: |
+          code=$(curl -sS -o /dev/null -w "%{http_code}" https://formsubmit.co/)
+          echo "formsubmit.co -> $code"
+          # Any answer below 500 means the host is up. Delivery itself is manual.
+          test "$code" -lt 500
+
+      - name: Structured data is valid JSON
+        run: node scripts/check-structured-data.mjs https://gjae20k.github.io/

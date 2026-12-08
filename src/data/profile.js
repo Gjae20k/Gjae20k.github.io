@@ -67,12 +67,21 @@ export const profile = {
   ],
 
   /**
-   * Contact form.
-   * Leave `contactEndpoint` empty to use the built-in mailto fallback
-   * (works on GitHub Pages with no backend).
-   * Set it to a Formspree/Getform/etc. endpoint to POST the form instead.
+   * Contact form delivery.
+   *
+   * `provider` picks the form service that forwards submissions to `email`:
+   *  - "formsubmit": formsubmit.co, no account or key. The first submission
+   *    emails an activation link to `email`; delivery starts after it is clicked.
+   *  - "web3forms": api.web3forms.com, paste the access key into `accessKey`.
+   *  - "formspree": put your form URL (https://formspree.io/f/xxxxxxx) in `endpoint`.
+   *
+   * Leave `endpoint` empty to use the provider default. See src/lib/contact.js.
    */
-  contactEndpoint: "",
+  contact: {
+    provider: "formsubmit",
+    endpoint: "",
+    accessKey: "",
+  },
 };
 
 export const socialById = (id) => profile.socials.find((social) => social.id === id);

@@ -14,7 +14,7 @@ export default function Projects() {
             description="Work from my internship and my coursework. Repository and demo links go live as each one is published."
           />
           <Reveal delay={0.1} className="sm:pb-2">
-            <p className="pill">Edit src/data/projects.js</p>
+            <p className="pill">3 projects</p>
           </Reveal>
         </div>
 
@@ -33,9 +33,8 @@ export default function Projects() {
         <Reveal delay={0.1} className="mt-8 rounded-2xl border border-dashed border-white/10 px-5 py-4">
           <p className="text-xs leading-relaxed text-zinc-500">
             <span className="text-zinc-300">A note on the previews.</span> The images are illustrative
-            mockups, not screenshots, and the repository / demo buttons stay inactive until a real URL is
-            added in <span className="font-mono text-[11px] text-zinc-400">src/data/projects.js</span>. That
-            keeps the portfolio honest in front of recruiters.
+            mockups, not screenshots of the running programs. Repository and live demo buttons appear only
+            when a real link exists, so nothing here points a recruiter at a page that does not work yet.
           </p>
         </Reveal>
       </div>

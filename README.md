@@ -58,7 +58,7 @@ A single-page portfolio with seven sections (Hero, About, Skills, Projects, Educ
 - **Ambient background**, drifting gradient blobs and a masked grid, CSS-only (`transform`/`opacity`).
 - **Interactive project cards**, hover lift, image zoom, technology tags and honest "add link" states when a URL is empty.
 - **Education timeline**, gradient progress line that draws itself as you scroll.
-- **Contact form**, client-side validation and a `mailto:` fallback that works on GitHub Pages, with an optional Formspree-style endpoint.
+- **Contact form**, client-side validation, then a real POST to a form service that forwards the message and the visitor's address to my inbox. A `mailto:` link stays as the fallback when sending fails.
 - **Fully responsive**, mobile-first, fluid type, no horizontal overflow, 44px+ touch targets.
 - **Accessible**, skip link, semantic landmarks, keyboard-operable nav and form, visible focus rings, `aria-current`, `aria-invalid`, live regions, reduced-motion support.
 - **SEO ready**, descriptive title, meta description, Open Graph and Twitter cards, favicon, per-image alt text.
@@ -88,14 +88,19 @@ No extra runtime dependencies, no UI kit, no CSS-in-JS.
 ```
 portfolio/
 ├── .github/workflows/deploy.yml   # GitHub Pages CI
+├── .github/workflows/watchdog.yml # weekly check of the live site
 ├── public/
 │   ├── images/profile.webp        # portrait photo
+│   ├── robots.txt                 # crawl rules + sitemap pointer
+│   ├── sitemap.xml                # one URL, this site
 │   ├── projects/project-1..4.svg  # project preview mockups (replace)
 │   ├── favicon.svg
 │   ├── og-image.jpg               # social share image (replace)
 │   └── resume.pdf                 # placeholder resume (replace)
 ├── scripts/
-│   └── make-placeholder-resume.mjs
+│   ├── check-structured-data.mjs  # validates the JSON-LD block
+│   ├── make-resume-pdf.mjs        # regenerates public/resume.pdf
+│   └── verify-pdf.mjs
 ├── src/
 │   ├── components/
 │   │   ├── BackgroundFX.jsx
@@ -137,22 +142,16 @@ portfolio/
 
 ## Getting started
 
-Requires **Node.js 20.19+ or 22.12+** (Vite 8).
+Requires **Bun 1.4+** (what CI uses) or **Node.js 20.19+ / 22.12+** for Vite 8.
 
 ```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build into dist/
-npm run preview  # serve the production build locally
+bun install              # installs from the committed bun.lock
+bun run dev              # http://localhost:5173
+bun run build            # production build into dist/
+bun run preview          # serve the production build locally
 ```
 
-Bun works too:
-
-```bash
-bun install
-bun run dev
-bun run build
-```
+The npm equivalents (`npm install`, `npm run build`) also work. CI runs `bun install --frozen-lockfile`, so a dependency bump must be committed with `bun.lock` or the deploy fails on purpose.
 
 ---
 
@@ -172,7 +171,8 @@ bun run build
 | `stats` | Currently 2 projects / 11 technologies / 2 certifications, derived from the resume. |
 | `resumeFile` | File name inside `public/`, default `resume.pdf`. |
 | `socials` | GitHub is set; LinkedIn and Facebook are empty on purpose. An empty `href` renders a muted icon instead of a dead link. Paste the URL and it goes live. |
-| `contactEndpoint` | Leave `""` for the `mailto:` fallback, or paste a form endpoint (below). |
+| `contact.provider` | `"formsubmit"` (default, no key), `"web3forms"` or `"formspree"`. See below. |
+| `contact.endpoint` / `contact.accessKey` | Provider URL or key. Leave empty to use the provider default. |
 
 > `src/data/profile.js` also exports `navigation` and `sectionIds`. Add a section there if you add one to `App.jsx`.
 
@@ -229,16 +229,18 @@ node scripts/make-resume-pdf.mjs
 
 ### 7. Contact form
 
-Out of the box the form validates input, then opens the visitor's email client with everything pre-filled. That is intentional: GitHub Pages is static, so a form cannot send mail on its own.
+GitHub Pages serves static files only, so the form posts to a form service. The service forwards the name, the visitor's email address, the subject and the message to `profile.email`. The code lives in `src/lib/contact.js`.
 
-To collect submissions without an email client, create a free [Formspree](https://formspree.io) (or Getform, Basin, Web3Forms) form and set:
+Default provider is [FormSubmit](https://formsubmit.co): no account and no key. Send the form once from the live site, open the activation email that arrives at `profile.email`, click the link, and later submissions are delivered.
+
+To switch to [Formspree](https://formspree.io) (or Web3Forms), set:
 
 ```js
 // src/data/profile.js
-contactEndpoint: "https://formspree.io/f/your-form-id",
+contact: { provider: "formspree", endpoint: "https://formspree.io/f/your-form-id" },
 ```
 
-The form then `POST`s JSON to that endpoint and shows success/error states. No key is exposed beyond the public form ID.
+For Web3Forms use `{ provider: "web3forms", accessKey: "your-key" }`. The form shows sending, sent and error states. If sending fails, the visitor gets your address as a direct fallback.
 
 ### 8. Colours and typography, `src/index.css`
 
@@ -341,6 +343,23 @@ The workflow rebuilds and redeploys on every push to `main` (usually under two m
 npm run build
 npm run preview
 ```
+
+---
+
+## Search engines and monitoring
+
+- `index.html` carries a `Person` JSON-LD block: name, role, location, school, known technologies and the GitHub, LinkedIn and Facebook links. Edit it when those change.
+- `public/robots.txt` allows crawling and points to the sitemap. `public/sitemap.xml` lists the one page.
+- `scripts/check-structured-data.mjs` parses the block. Run it against a build or the live site:
+
+```bash
+node scripts/check-structured-data.mjs dist/index.html
+node scripts/check-structured-data.mjs https://gjae20k.github.io/
+```
+
+- `.github/workflows/watchdog.yml` runs every Monday at 02:00 UTC. It checks that the home page, the built script, the stylesheet, the resume, the portrait, `robots.txt` and `sitemap.xml` all answer with 200, that Pages has not gone back to serving raw source, that the form host is up and that the JSON-LD parses. A failed step makes GitHub email you.
+
+It does not test whether the contact form actually delivers mail, because that means sending real email. Send yourself one message from the live form after any change to `src/lib/contact.js`.
 
 ---
 

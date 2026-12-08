@@ -15,6 +15,26 @@ Show what will be included and the exact message first, then wait. Local,
 reversible work (editing files, installing dependencies, `npm run dev`,
 `npm run build`) does not need confirmation.
 
+## Commit messages
+
+Every commit names what changed. A one-word message is not enough.
+
+1. Subject line: short, imperative, no trailing period (for example
+   `Add a case study to the Pet Management System card`).
+2. Body: a bullet per change, one line each, saying what a visitor or the owner
+   will notice.
+3. Say which files are behind the change when it is not obvious.
+
+Example:
+
+```
+Add contact form delivery and project case study
+
+- Contact form posts to FormSubmit; mailto stays as the fallback
+- Pet Management System card gains a five part case study
+- Added robots.txt, sitemap.xml and Person structured data
+```
+
 ## Content honesty
 
 This is a real person's portfolio. Do not invent achievements, employers,
@@ -25,8 +45,9 @@ owner replaces it. Sample projects are labelled as samples on purpose.
 ## Commands
 
 Node is not installed on the owner's Windows machine; use Bun
-(`bun install`, `bun run dev`, `bun run build`). The npm equivalents are what CI
-and the README use.
+(`bun install`, `bun run dev`, `bun run build`). CI runs Bun with
+`bun install --frozen-lockfile`. The npm equivalents still work; the README
+lists both.
 
 ## Stack notes
 

@@ -5,6 +5,7 @@ import Reveal from "../components/Reveal.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
 import SocialLinks from "../components/SocialLinks.jsx";
 import { profile } from "../data/profile.js";
+import { sendContactMessage } from "../lib/contact.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
@@ -12,7 +13,8 @@ const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 export default function Contact() {
   const [values, setValues] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | mailto | error
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [errorText, setErrorText] = useState("");
   const [copied, setCopied] = useState(false);
 
   const updateField = (field) => (event) => {
@@ -36,32 +38,24 @@ export default function Contact() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const subject = values.subject.trim() || `Portfolio enquiry from ${values.name.trim()}`;
-    const body = `Name: ${values.name.trim()}\nEmail: ${values.email.trim()}\n\n${values.message.trim()}`;
+    // The message is posted to a form service that forwards it to my inbox.
+    setStatus("sending");
+    setErrorText("");
 
-    // Optional form service (Formspree, Getform, …) configured in data/profile.js.
-    if (profile.contactEndpoint) {
-      setStatus("sending");
-      try {
-        const response = await fetch(profile.contactEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...values, subject, message: body }),
-        });
-        if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
-        setStatus("sent");
-        setValues(EMPTY_FORM);
-      } catch {
-        setStatus("error");
-      }
-      return;
+    const result = await sendContactMessage({
+      name: values.name.trim(),
+      email: values.email.trim(),
+      subject: values.subject.trim(),
+      message: values.message.trim(),
+    });
+
+    if (result.ok) {
+      setStatus("sent");
+      setValues(EMPTY_FORM);
+    } else {
+      setStatus("error");
+      setErrorText(result.message);
     }
-
-    // GitHub Pages friendly fallback: hand the message to the visitor's mail app.
-    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
-    setStatus("mailto");
   };
 
   const copyEmail = async () => {
@@ -225,8 +219,8 @@ export default function Contact() {
                   <Send size={15} aria-hidden="true" />
                   {status === "sending" ? "Sending…" : "Send Message"}
                 </button>
-                <p className="text-[11px] leading-relaxed text-zinc-500 sm:max-w-[15rem] sm:text-right">
-                  No backend here. This opens your email app with the message filled in.
+                <p className="text-[11px] leading-relaxed text-zinc-500 sm:max-w-[16rem] sm:text-right">
+                  Go ahead, this sends your message to my inbox. I read every one.
                 </p>
               </div>
 
@@ -236,18 +230,9 @@ export default function Contact() {
                     Thanks, your message was sent. I&rsquo;ll get back to you soon.
                   </p>
                 ) : null}
-                {status === "mailto" ? (
-                  <p className="text-xs text-emerald-300">
-                    Your email app should open now. If it didn&rsquo;t, write to{" "}
-                    <a href={`mailto:${profile.email}`} className="underline underline-offset-2">
-                      {profile.email}
-                    </a>
-                    .
-                  </p>
-                ) : null}
                 {status === "error" ? (
                   <p className="text-xs text-rose-300">
-                    Something went wrong sending the form. Please email{" "}
+                    {errorText || "Something went wrong sending the form."} You can also email{" "}
                     <a href={`mailto:${profile.email}`} className="underline underline-offset-2">
                       {profile.email}
                     </a>{" "}

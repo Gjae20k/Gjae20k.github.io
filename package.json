@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "A creative, animated portfolio for a fresh-graduate frontend developer, built with React, Vite and Tailwind CSS.",
+  "description": "Portfolio of Darren L. Caguioa, a fourth-year Computer Science student open to entry-level IT support, QA and developer roles. Built with React, Vite and Tailwind CSS.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

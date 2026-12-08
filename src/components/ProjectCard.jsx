@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, FileText } from "lucide-react";
 
 import { publicUrl } from "../lib/publicUrl.js";
 import { GitHubIcon } from "./BrandIcons.jsx";
@@ -76,6 +76,28 @@ export default function ProjectCard({ project, featured = false }) {
 
         <h3 className="text-xl font-semibold text-white sm:text-2xl">{project.title}</h3>
         <p className="mt-3 text-sm leading-relaxed text-zinc-400">{project.description}</p>
+
+        {project.caseStudy?.sections?.length > 0 ? (
+          <details className="group/case mt-4 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 transition-colors open:border-accent-cyan/30">
+            <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-medium text-zinc-300 transition hover:text-white [&::-webkit-details-marker]:hidden">
+              <FileText size={14} aria-hidden="true" className="text-accent-cyan" />
+              Read the short case study
+              <span aria-hidden="true" className="ml-auto text-zinc-500 group-open/case:rotate-90">
+                &rsaquo;
+              </span>
+            </summary>
+            <div className="mt-4 space-y-4 border-t border-white/10 pt-4">
+              {project.caseStudy.sections.map((section) => (
+                <div key={section.heading}>
+                  <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
+                    {section.heading}
+                  </h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{section.body}</p>
+                </div>
+              ))}
+            </div>
+          </details>
+        ) : null}
 
         {project.tags?.length > 0 ? (
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
