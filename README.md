@@ -2,8 +2,6 @@
 
 A creative, animated, production-ready portfolio for a **computer science student** looking for their first IT, QA or developer role, built with React, Vite, Tailwind CSS, Motion for React and Lucide icons, and deployable to GitHub Pages with zero configuration.
 
-The design is deliberately honest: no invented job titles, no fake statistics, no dead "live demo" links. The content is pre-filled from **Darren L. Caguioa's resume**; anything the resume does not state (project stacks, project years, LinkedIn/Facebook URLs) is left visibly empty rather than guessed.
-
 ---
 
 ## Table of contents
