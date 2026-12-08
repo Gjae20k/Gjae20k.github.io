@@ -63,7 +63,8 @@ export const profile = {
       href: "https://www.linkedin.com/in/darren-caguioa-729393379/",
     },
     { id: "facebook", label: "Facebook", icon: "facebook", href: "https://www.facebook.com/darrenn.caguioa" },
-    { id: "email", label: "Email", icon: "mail", href: "mailto:narredcaguioa@gmail.com" },
+    // No mailto link anywhere on the site. This icon copies the address.
+    { id: "email", label: "Email", icon: "mail", copy: true },
   ],
 
   /**

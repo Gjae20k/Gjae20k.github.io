@@ -56,7 +56,7 @@ A single-page portfolio with seven sections (Hero, About, Skills, Projects, Educ
 - **Ambient background**, drifting gradient blobs and a masked grid, CSS-only (`transform`/`opacity`).
 - **Interactive project cards**, hover lift, image zoom, technology tags and honest "add link" states when a URL is empty.
 - **Education timeline**, gradient progress line that draws itself as you scroll.
-- **Contact form**, client-side validation, then a real POST to a form service that forwards the message and the visitor's address to my inbox. A `mailto:` link stays as the fallback when sending fails.
+- **Contact form**, client-side validation, then a real POST to a form service that forwards the message and the visitor's address to my inbox. No `mailto:` anywhere: the email address is shown as text with a copy button.
 - **Fully responsive**, mobile-first, fluid type, no horizontal overflow, 44px+ touch targets.
 - **Accessible**, skip link, semantic landmarks, keyboard-operable nav and form, visible focus rings, `aria-current`, `aria-invalid`, live regions, reduced-motion support.
 - **SEO ready**, descriptive title, meta description, Open Graph and Twitter cards, favicon, per-image alt text.
@@ -243,7 +243,7 @@ cp .env.example .env   # then paste the key after the equals sign
 
 `src/data/profile.js` reads `VITE_WEB3FORMS_ACCESS_KEY` from the environment. `.env` is gitignored, so the key never enters the repository or its history. For the live site, add the same name as a repository secret (Settings, Secrets and variables, Actions) and pass it to the build step in `.github/workflows/deploy.yml`.
 
-A key used by a static site ends up inside the public JavaScript, because the browser needs it. That is how Web3Forms works. Treat the key as low value and delete or rotate it on their site if it is abused. The key is only used to forward form messages to your inbox, and Web3Forms does not expose your account with it. Until a key is present the form opens the visitor's email app instead of failing.
+A key used by a static site ends up inside the public JavaScript, because the browser needs it. That is how Web3Forms works. Treat the key as low value and delete or rotate it on their site if it is abused. The key is only used to forward form messages to your inbox, and Web3Forms does not expose your account with it. Without a key the form cannot send and shows an error, so Web3Forms needs the key before it works.
 
 To switch back to Web3Forms, set `provider: "web3forms"` in `src/data/profile.js` and put the key in `.env`. To use [Formspree](https://formspree.io), set:
 
@@ -252,7 +252,7 @@ To switch back to Web3Forms, set `provider: "web3forms"` in `src/data/profile.js
 contact: { provider: "formspree", endpoint: "https://formspree.io/f/your-form-id" },
 ```
 
-The form shows sending, sent and error states. If sending fails, the visitor gets your address as a direct fallback.
+The form shows sending, sent and error states. On an error the visitor sees your address as plain text and can copy it from the Direct line panel.
 
 ### 8. Colours and typography, `src/index.css`
 

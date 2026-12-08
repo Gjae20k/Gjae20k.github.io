@@ -51,12 +51,7 @@ export default function Footer() {
 
           <div>
             <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500">Get in touch</h2>
-            <a
-              href={`mailto:${profile.email}`}
-              className="mt-4 block break-all text-sm text-zinc-400 transition hover:text-white"
-            >
-              {profile.email}
-            </a>
+            <p className="mt-4 break-all text-sm text-zinc-400">{profile.email}</p>
             <p className="mt-2 text-xs text-zinc-600">{profile.location}</p>
             <button
               type="button"

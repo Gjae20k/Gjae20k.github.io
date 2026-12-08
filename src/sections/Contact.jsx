@@ -5,7 +5,7 @@ import Reveal from "../components/Reveal.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
 import SocialLinks from "../components/SocialLinks.jsx";
 import { profile } from "../data/profile.js";
-import { contactIsConfigured, sendContactMessage } from "../lib/contact.js";
+import { sendContactMessage } from "../lib/contact.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
@@ -13,7 +13,7 @@ const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
 export default function Contact() {
   const [values, setValues] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | mailto | error
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [errorText, setErrorText] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -38,19 +38,8 @@ export default function Contact() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    // No key yet: hand the message to the visitor's mail app instead of
-    // pointing at a service that would reject it.
-    if (!contactIsConfigured()) {
-      const subject = values.subject.trim() || `Portfolio enquiry from ${values.name.trim()}`;
-      const body = `Name: ${values.name.trim()}\nEmail: ${values.email.trim()}\n\n${values.message.trim()}`;
-      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(
-        subject,
-      )}&body=${encodeURIComponent(body)}`;
-      setStatus("mailto");
-      return;
-    }
-
     // The message is posted to a form service that forwards it to my inbox.
+    // Nothing here opens a mail app, so the visitor stays on this page.
     setStatus("sending");
     setErrorText("");
 
@@ -95,13 +84,10 @@ export default function Contact() {
             <Reveal className="glass-panel p-6">
               <h3 className="font-mono text-[10px] uppercase tracking-[0.24em] text-zinc-500">Direct line</h3>
               <div className="mt-4 flex flex-wrap items-center gap-3">
-                <a
-                  href={`mailto:${profile.email}`}
-                  className="inline-flex items-center gap-2 break-all font-display text-lg font-medium text-white transition hover:text-accent-cyan"
-                >
+                <span className="inline-flex items-center gap-2 break-all font-display text-lg font-medium text-white">
                   <Mail size={16} aria-hidden="true" className="shrink-0 text-accent-cyan" />
                   {profile.email}
-                </a>
+                </span>
                 <button
                   type="button"
                   onClick={copyEmail}
@@ -245,22 +231,10 @@ export default function Contact() {
                     Thanks, your message was sent. I&rsquo;ll get back to you soon.
                   </p>
                 ) : null}
-                {status === "mailto" ? (
-                  <p className="text-xs text-emerald-300">
-                    Your email app should open now. If it didn&rsquo;t, write to{" "}
-                    <a href={`mailto:${profile.email}`} className="underline underline-offset-2">
-                      {profile.email}
-                    </a>
-                    .
-                  </p>
-                ) : null}
                 {status === "error" ? (
                   <p className="text-xs text-rose-300">
-                    {errorText || "Something went wrong sending the form."} You can also email{" "}
-                    <a href={`mailto:${profile.email}`} className="underline underline-offset-2">
-                      {profile.email}
-                    </a>{" "}
-                    directly.
+                    {errorText || "Something went wrong sending the form."} If it keeps failing, the address above still
+                    works: {profile.email}
                   </p>
                 ) : null}
               </div>
