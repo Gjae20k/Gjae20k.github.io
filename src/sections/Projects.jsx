@@ -11,7 +11,7 @@ export default function Projects() {
           <SectionHeading
             eyebrow="03 · Projects"
             title="Things I've Built"
-            description="Work from my internship, my coursework and my own experiments. Repository and demo links go live as each one is published."
+            description="Work from my internship and my coursework. Repository and demo links go live as each one is published."
           />
           <Reveal delay={0.1} className="sm:pb-2">
             <p className="pill">Edit src/data/projects.js</p>

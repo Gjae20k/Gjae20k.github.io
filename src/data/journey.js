@@ -1,7 +1,7 @@
 import { FolderGit2, Gamepad2, Presentation, Rocket, Users } from "lucide-react";
 
 /**
- * "Journey so far": internship, academic work, personal builds and training,
+ * "Journey so far": internship, academic work and training,
  * all drawn from the resume. No invented job titles.
  */
 export const journey = [
@@ -27,7 +27,7 @@ export const journey = [
   },
   {
     id: "hangman",
-    type: "Personal project",
+    type: "Academic project",
     icon: Gamepad2,
     period: "",
     title: "Hangman Game: Minecraft-Style Edition",

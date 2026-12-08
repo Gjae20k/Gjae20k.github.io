@@ -9,7 +9,7 @@ export default function Experience() {
         <SectionHeading
           eyebrow="05 · Journey"
           title="My Journey So Far"
-          description="An internship, coursework, personal builds and training. Everything I have actually done so far, with no invented job titles."
+          description="An internship, coursework and training. Everything I have actually done so far, with no invented job titles."
         />
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2">

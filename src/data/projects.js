@@ -39,7 +39,7 @@ export const projects = [
       "An enhanced version of the classic Hangman game, reworked with a Minecraft-inspired theme and additional features beyond the standard rules.",
     tags: ["Java", "Python"],
     year: "",
-    kind: "Personal project",
+    kind: "Academic project",
     image: "projects/project-5.svg",
     repoUrl: "",
     demoUrl: "",
