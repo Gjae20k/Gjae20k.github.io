@@ -70,17 +70,18 @@ export const profile = {
    * Contact form delivery.
    *
    * `provider` picks the form service that forwards submissions to `email`:
-   *  - "web3forms": api.web3forms.com, free, paste the access key from
-   *    web3forms.com into `accessKey`. This is the default.
+   *  - "formsubmit": formsubmit.co, no key and no account. The first message
+   *    also sends a one time activation email to `email`; open that link once
+   *    and later messages arrive. This is the default.
+   *  - "web3forms": api.web3forms.com, free, needs `accessKey` from
+   *    web3forms.com, kept in .env as VITE_WEB3FORMS_ACCESS_KEY.
    *  - "formspree": put your form URL (https://formspree.io/f/xxxxxxx) in `endpoint`.
-   *  - "formsubmit": no key, but it needs a one time activation email and it
-   *    hung on every request during testing, so it is not the default.
    *
-   * With no usable key or endpoint the form falls back to opening the visitor's
-   * email app, so the site never shows a dead end. See src/lib/contact.js.
+   * A form service that is down leaves the visitor with the error state plus
+   * the fallback address in the form. See src/lib/contact.js.
    */
   contact: {
-    provider: "web3forms",
+    provider: "formsubmit",
     endpoint: "",
     // Put the key in .env as VITE_WEB3FORMS_ACCESS_KEY so it never sits in
     // git. A key pasted here is committed to a public repo.

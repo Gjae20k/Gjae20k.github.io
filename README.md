@@ -229,7 +229,13 @@ node scripts/make-resume-pdf.mjs
 
 GitHub Pages serves static files only, so the form posts to a form service. The service forwards the name, the visitor's email address, the subject and the message to `profile.email`. The code lives in `src/lib/contact.js`.
 
-The default provider is [Web3Forms](https://web3forms.com): free, no account. Enter `profile.email` on their site, copy the access key they email you, and keep it out of git:
+The default provider is [FormSubmit](https://formsubmit.co): free, no key and no account. The first message that reaches you also carries a one time activation link. Open that link, and later messages arrive as normal. Before activation FormSubmit answers with a message that asks for the activation.
+
+One test of its `/ajax` endpoint in this project hung with no answer, and a later test answered in about 8 seconds, so `src/lib/contact.js` gives FormSubmit a 20 second limit and shows an error with your address after that. If a submission fails, the visitor can still write to you directly.
+
+### 7b. Optional: switch to Web3Forms
+
+[Web3Forms](https://web3forms.com) is the same kind of service and needs an access key. Enter `profile.email` on their site, copy the key they email you, and keep it out of git:
 
 ```bash
 cp .env.example .env   # then paste the key after the equals sign
@@ -239,16 +245,14 @@ cp .env.example .env   # then paste the key after the equals sign
 
 A key used by a static site ends up inside the public JavaScript, because the browser needs it. That is how Web3Forms works. Treat the key as low value and delete or rotate it on their site if it is abused. The key is only used to forward form messages to your inbox, and Web3Forms does not expose your account with it. Until a key is present the form opens the visitor's email app instead of failing.
 
-A working demo of why the default matters: [FormSubmit](https://formsubmit.co) needs no key, but during testing its endpoint never answered (curl timed out at 25 seconds with and without a browser origin), which left the button on "Sending". It is still selectable, just not the default.
-
-To switch to [Formspree](https://formspree.io) or FormSubmit, set:
+To switch back to Web3Forms, set `provider: "web3forms"` in `src/data/profile.js` and put the key in `.env`. To use [Formspree](https://formspree.io), set:
 
 ```js
 // src/data/profile.js
 contact: { provider: "formspree", endpoint: "https://formspree.io/f/your-form-id" },
 ```
 
-For Web3Forms use `{ provider: "web3forms", accessKey: "your-key" }`. The form shows sending, sent and error states. If sending fails, the visitor gets your address as a direct fallback.
+The form shows sending, sent and error states. If sending fails, the visitor gets your address as a direct fallback.
 
 ### 8. Colours and typography, `src/index.css`
 
