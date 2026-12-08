@@ -35,6 +35,17 @@ Add contact form delivery and project case study
 - Added robots.txt, sitemap.xml and Person structured data
 ```
 
+## Secrets and personal data
+
+The repository is public. Never commit a key, token or password, and never
+write one into a tracked file: put it in `.env` (gitignored, see
+`.env.example`) and read it with `import.meta.env`. CI gets the same value from
+a repository secret, passed in `.github/workflows/deploy.yml`.
+
+The only personal detail the site shows on purpose is `profile.email` and
+`profile.location`, because visitors must be able to reach the owner. Do not add
+more (phone, student number, address) without permission from the owner.
+
 ## Content honesty
 
 This is a real person's portfolio. Do not invent achievements, employers,

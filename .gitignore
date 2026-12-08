@@ -17,11 +17,14 @@ yarn-error.log*
 pnpm-debug.log*
 bun-debug.log*
 
-# Environment
+# Environment and secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 .dev.vars
+*.pem
+*.key
+secrets.*
 
 # Chat attachments and tooling output (may contain personal data)
 .cloud-attachments/

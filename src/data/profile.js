@@ -82,7 +82,9 @@ export const profile = {
   contact: {
     provider: "web3forms",
     endpoint: "",
-    accessKey: "",
+    // Put the key in .env as VITE_WEB3FORMS_ACCESS_KEY so it never sits in
+    // git. A key pasted here is committed to a public repo.
+    accessKey: import.meta.env?.VITE_WEB3FORMS_ACCESS_KEY || "",
   },
 };
 

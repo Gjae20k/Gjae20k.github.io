@@ -229,7 +229,15 @@ node scripts/make-resume-pdf.mjs
 
 GitHub Pages serves static files only, so the form posts to a form service. The service forwards the name, the visitor's email address, the subject and the message to `profile.email`. The code lives in `src/lib/contact.js`.
 
-The default provider is [Web3Forms](https://web3forms.com): free, no account. Enter `profile.email` on their site, copy the access key they email you, and paste it into `profile.contact.accessKey`. Until a key is present the form opens the visitor's email app instead of failing.
+The default provider is [Web3Forms](https://web3forms.com): free, no account. Enter `profile.email` on their site, copy the access key they email you, and keep it out of git:
+
+```bash
+cp .env.example .env   # then paste the key after the equals sign
+```
+
+`src/data/profile.js` reads `VITE_WEB3FORMS_ACCESS_KEY` from the environment. `.env` is gitignored, so the key never enters the repository or its history. For the live site, add the same name as a repository secret (Settings, Secrets and variables, Actions) and pass it to the build step in `.github/workflows/deploy.yml`.
+
+A key used by a static site ends up inside the public JavaScript, because the browser needs it. That is how Web3Forms works. Treat the key as low value and delete or rotate it on their site if it is abused. The key is only used to forward form messages to your inbox, and Web3Forms does not expose your account with it. Until a key is present the form opens the visitor's email app instead of failing.
 
 A working demo of why the default matters: [FormSubmit](https://formsubmit.co) needs no key, but during testing its endpoint never answered (curl timed out at 25 seconds with and without a browser origin), which left the button on "Sending". It is still selectable, just not the default.
 

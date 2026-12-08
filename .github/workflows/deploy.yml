@@ -55,6 +55,9 @@ jobs:
         run: bun run build
         env:
           BASE_PATH: ${{ steps.base.outputs.path }}
+          # Contact form key, kept out of the repo. Empty is fine: the form then
+          # opens the visitor's email app instead.
+          VITE_WEB3FORMS_ACCESS_KEY: ${{ secrets.VITE_WEB3FORMS_ACCESS_KEY }}
 
       - name: Add 404 fallback for deep links
         run: cp dist/index.html dist/404.html
