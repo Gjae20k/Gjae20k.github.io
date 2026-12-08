@@ -18,7 +18,7 @@ export const profile = {
   resumeFile: "resume.pdf",
 
   /** Short rotating list shown under the hero headline. */
-  focusWords: ["IT Support", "Java", "MySQL", "React.js"],
+  focusWords: ["Python", "Java", "MySQL", "React.js"],
 
   /** About section paragraphs, edit freely. */
   bio: [
