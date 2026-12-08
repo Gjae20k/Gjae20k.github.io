@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Sample preview: responsive landing page with hero, feature grid and pricing">
+  <defs>
+    <linearGradient id="p2bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070a14" />
+      <stop offset="1" stop-color="#0d1524" />
+    </linearGradient>
+    <linearGradient id="p2a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee" />
+      <stop offset="1" stop-color="#4f7cff" />
+    </linearGradient>
+    <radialGradient id="p2glow" cx="0.2" cy="0.1" r="0.8">
+      <stop offset="0" stop-color="#4f7cff" stop-opacity="0.4" />
+      <stop offset="1" stop-color="#4f7cff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#p2bg)" />
+  <rect width="800" height="500" fill="url(#p2glow)" />
+  <rect x="40" y="34" width="720" height="432" rx="18" fill="#080c16" stroke="#222a3a" />
+  <rect x="40" y="34" width="720" height="34" rx="18" fill="#0f1521" />
+  <rect x="40" y="58" width="720" height="10" fill="#0f1521" />
+  <circle cx="62" cy="51" r="4.5" fill="#ff5f57" opacity="0.7" />
+  <circle cx="78" cy="51" r="4.5" fill="#febc2e" opacity="0.7" />
+  <circle cx="94" cy="51" r="4.5" fill="#28c840" opacity="0.7" />
+  <rect x="210" y="44" width="380" height="14" rx="7" fill="#19202c" />
+  <!-- header -->
+  <rect x="76" y="94" width="72" height="12" rx="6" fill="#dbe2ef" opacity="0.85" />
+  <rect x="560" y="95" width="40" height="8" rx="4" fill="#2b3648" />
+  <rect x="612" y="95" width="40" height="8" rx="4" fill="#2b3648" />
+  <rect x="664" y="88" width="56" height="22" rx="11" fill="url(#p2a)" opacity="0.9" />
+  <!-- hero -->
+  <rect x="76" y="146" width="52" height="20" rx="10" fill="#172234" stroke="#2b3648" />
+  <rect x="76" y="182" width="330" height="26" rx="7" fill="#eef1f7" />
+  <rect x="76" y="218" width="250" height="26" rx="7" fill="#3c4a63" />
+  <rect x="76" y="262" width="300" height="9" rx="4.5" fill="#2d3a4e" />
+  <rect x="76" y="280" width="260" height="9" rx="4.5" fill="#25303f" />
+  <rect x="76" y="312" width="118" height="32" rx="16" fill="url(#p2a)" />
+  <rect x="206" y="312" width="104" height="32" rx="16" fill="none" stroke="#334052" />
+  <rect x="440" y="146" width="280" height="198" rx="18" fill="#0d1626" stroke="#26313f" />
+  <rect x="466" y="172" width="228" height="16" rx="8" fill="#22303f" />
+  <rect x="466" y="200" width="180" height="10" rx="5" fill="#1b2634" />
+  <rect x="466" y="228" width="228" height="60" rx="10" fill="#111d2c" />
+  <path d="M470 275 L510 248 L548 262 L590 226 L634 250 L690 214" fill="none" stroke="url(#p2a)" stroke-width="3" stroke-linecap="round" />
+  <rect x="466" y="302" width="86" height="24" rx="12" fill="#1c2a3b" />
+  <!-- feature grid -->
+  <rect x="76" y="372" width="160" height="72" rx="12" fill="#0d1522" stroke="#232e3d" />
+  <rect x="252" y="372" width="160" height="72" rx="12" fill="#0d1522" stroke="#232e3d" />
+  <rect x="428" y="372" width="160" height="72" rx="12" fill="#0d1522" stroke="#232e3d" />
+  <rect x="604" y="372" width="116" height="72" rx="12" fill="#0d1522" stroke="#232e3d" />
+  <rect x="92" y="388" width="22" height="22" rx="6" fill="url(#p2a)" opacity="0.85" />
+  <rect x="268" y="388" width="22" height="22" rx="6" fill="url(#p2a)" opacity="0.6" />
+  <rect x="444" y="388" width="22" height="22" rx="6" fill="url(#p2a)" opacity="0.4" />
+  <rect x="620" y="388" width="22" height="22" rx="6" fill="#1e2a3a" />
+  <rect x="92" y="422" width="96" height="8" rx="4" fill="#2a3849" />
+  <rect x="268" y="422" width="86" height="8" rx="4" fill="#2a3849" />
+  <rect x="444" y="422" width="100" height="8" rx="4" fill="#2a3849" />
+  <rect x="620" y="422" width="70" height="8" rx="4" fill="#2a3849" />
+</svg>

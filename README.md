@@ -1,0 +1,362 @@
+# IT & Developer Portfolio
+
+A creative, animated, production-ready portfolio for a **computer science student** looking for their first IT, QA or developer role, built with React, Vite, Tailwind CSS, Motion for React and Lucide icons, and deployable to GitHub Pages with zero configuration.
+
+The design is deliberately honest: no invented job titles, no fake statistics, no dead "live demo" links. The content is pre-filled from **Darren L. Caguioa's resume**; anything the resume does not state (project stacks, project years, LinkedIn/Facebook URLs) is left visibly empty rather than guessed.
+
+---
+
+## Table of contents
+
+- [Overview](#overview)
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Project structure](#project-structure)
+- [Getting started](#getting-started)
+- [Customization guide](#customization-guide)
+- [Deploying to GitHub Pages](#deploying-to-github-pages)
+- [Updating the live site](#updating-the-live-site)
+- [Accessibility & performance](#accessibility--performance)
+- [License](#license)
+
+---
+
+## Overview
+
+A single-page portfolio with seven sections (Hero, About, Skills, Projects, Education, Journey and Contact), plus a sticky animated navbar, scroll progress indicator and footer.
+
+**Design language:** near-black canvas, electric blue / violet / cyan gradients, glass panels, large display type (Space Grotesk) over a readable Inter body, mono micro-labels, generous whitespace and restrained motion.
+
+**Positioning:** everything is written for someone starting out. Education and "My Journey So Far" use academic projects, self-directed work and community involvement rather than fabricated employment.
+
+---
+
+## Screenshots
+
+> Add your own captures here after you customize the content.
+> Recommended: 1440×900 PNG, saved to `docs/screenshots/`.
+
+| Section | Preview |
+| --- | --- |
+| Hero | `docs/screenshots/hero.png` |
+| Projects | `docs/screenshots/projects.png` |
+| Education timeline | `docs/screenshots/education.png` |
+| Mobile navigation | `docs/screenshots/mobile-nav.png` |
+
+```md
+![Hero section](docs/screenshots/hero.png)
+```
+
+---
+
+## Features
+
+- **Animated hero**, staggered entrance, rotating technology word, floating tech chips, portrait frame with glass caption.
+- **Sticky navbar**, transparent → blurred on scroll, animated active-section indicator (`layoutId`), accessible hamburger panel, resume download.
+- **Scroll-triggered reveals** on every section, all driven by Motion for React.
+- **Ambient background**, drifting gradient blobs and a masked grid, CSS-only (`transform`/`opacity`).
+- **Interactive project cards**, hover lift, image zoom, technology tags and honest "add link" states when a URL is empty.
+- **Education timeline**, gradient progress line that draws itself as you scroll.
+- **Contact form**, client-side validation and a `mailto:` fallback that works on GitHub Pages, with an optional Formspree-style endpoint.
+- **Fully responsive**, mobile-first, fluid type, no horizontal overflow, 44px+ touch targets.
+- **Accessible**, skip link, semantic landmarks, keyboard-operable nav and form, visible focus rings, `aria-current`, `aria-invalid`, live regions, reduced-motion support.
+- **SEO ready**, descriptive title, meta description, Open Graph and Twitter cards, favicon, per-image alt text.
+- **Centralized content**, all copy, links and data live in `src/data/`.
+- **GitHub Pages deployment**, workflow included, base path resolved automatically.
+
+---
+
+## Tech stack
+
+| Purpose | Choice |
+| --- | --- |
+| UI library | React 19 |
+| Build tool | Vite 8 |
+| Styling | Tailwind CSS 4 (CSS-first `@theme` config) |
+| Animation | Motion for React (`motion`) |
+| Icons | Lucide React + three inline brand marks |
+| Fonts | Space Grotesk, Inter, JetBrains Mono (self-hosted via Fontsource) |
+| Routing | None, single page with anchor navigation (nothing to break on refresh) |
+
+No extra runtime dependencies, no UI kit, no CSS-in-JS.
+
+---
+
+## Project structure
+
+```
+portfolio/
+├── .github/workflows/deploy.yml   # GitHub Pages CI
+├── public/
+│   ├── images/profile.webp        # portrait photo
+│   ├── projects/project-1..4.svg  # project preview mockups (replace)
+│   ├── favicon.svg
+│   ├── og-image.jpg               # social share image (replace)
+│   └── resume.pdf                 # placeholder resume (replace)
+├── scripts/
+│   └── make-placeholder-resume.mjs
+├── src/
+│   ├── components/
+│   │   ├── BackgroundFX.jsx
+│   │   ├── BrandIcons.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Navbar.jsx
+│   │   ├── ProjectCard.jsx
+│   │   ├── Reveal.jsx
+│   │   ├── ScrollProgress.jsx
+│   │   ├── SectionHeading.jsx
+│   │   └── SocialLinks.jsx
+│   ├── data/
+│   │   ├── education.js
+│   │   ├── journey.js
+│   │   ├── profile.js
+│   │   ├── projects.js
+│   │   └── skills.js
+│   ├── hooks/
+│   │   ├── useActiveSection.js
+│   │   └── useScrolled.js
+│   ├── lib/publicUrl.js
+│   ├── sections/
+│   │   ├── About.jsx
+│   │   ├── Contact.jsx
+│   │   ├── Education.jsx
+│   │   ├── Experience.jsx
+│   │   ├── Hero.jsx
+│   │   ├── Projects.jsx
+│   │   └── Skills.jsx
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+---
+
+## Getting started
+
+Requires **Node.js 20.19+ or 22.12+** (Vite 8).
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build into dist/
+npm run preview  # serve the production build locally
+```
+
+Bun works too:
+
+```bash
+bun install
+bun run dev
+bun run build
+```
+
+---
+
+## Customization guide
+
+### 1. Personal information, `src/data/profile.js`
+
+| Field | What to change |
+| --- | --- |
+| `name`, `initials` | Your name and 1-2 letter monogram (used in the logo and footer). |
+| `title` | `Entry-Level IT & Software`, or your own positioning. |
+| `location`, `email` | Displayed in the hero, About and Contact sections. |
+| `availability` | The pill in the hero ("Open to junior roles…"). |
+| `intro`, `bio` | Hero paragraph and the About story. |
+| `focusWords` | Words that rotate in the hero. |
+| `facts`, `learning` | "At a glance" list and "Currently learning" tags. |
+| `stats` | Currently 2 projects / 11 technologies / 2 certifications, derived from the resume. |
+| `resumeFile` | File name inside `public/`, default `resume.pdf`. |
+| `socials` | GitHub is set; LinkedIn and Facebook are empty on purpose. An empty `href` renders a muted icon instead of a dead link. Paste the URL and it goes live. |
+| `contactEndpoint` | Leave `""` for the `mailto:` fallback, or paste a form endpoint (below). |
+
+> `src/data/profile.js` also exports `navigation` and `sectionIds`. Add a section there if you add one to `App.jsx`.
+
+### 2. Skills, `src/data/skills.js`
+
+Three groups (Frontend, Tools, Other skills). Each item is `{ name, icon }` with a [Lucide](https://lucide.dev/icons) icon component. Add or remove freely; there are no forced proficiency percentages.
+
+### 3. Projects, `src/data/projects.js`
+
+Each entry supports:
+
+```js
+{
+  id: "unique-id",
+  title: "Project name",
+  description: "One or two sentences.",
+  tags: ["React", "Tailwind CSS"],
+  year: "2026",
+  kind: "Sample entry",      // badge on the preview
+  image: "projects/my-project.png", // file inside public/
+  repoUrl: "",               // empty -> shows a muted "add link" state
+  demoUrl: "",
+  sample: true,              // remove once it is your real project
+}
+```
+
+The first entry is rendered as a wide featured card. Put your screenshots in `public/projects/` (16:10 works best) and delete the SVG mockups you no longer use. `year` and `tags` can be `""` / `[]`, the card simply hides them, which is what happens for the two projects whose stack the resume does not state.
+
+### 4. Education & journey
+
+- `src/data/education.js`, timeline entries plus `learningGoals`.
+- `src/data/journey.js`, academic projects, personal builds, internships/training, hackathons. This is intentionally not presented as professional employment.
+
+### 5. Images
+
+| File | Purpose | Suggested size |
+| --- | --- | --- |
+| `public/images/profile.webp` | Hero + About portrait | 288×288 (square) |
+| `public/projects/project-*.svg` | Project preview mockups | 800×500 |
+| `public/og-image.jpg` | Social share card | 1200×630 |
+| `public/favicon.svg` | Favicon | 64×64 |
+
+The portrait is `public/images/profile.webp`, used by `sections/Hero.jsx`. Replace that file (keep the name) with a larger square photo for a sharper result, and update the `alt` text if the subject changes.
+
+### 6. Resume
+
+Replace `public/resume.pdf` with your real PDF, keeping the same filename. The navbar, hero and mobile menu buttons all reference `profile.resumeFile`.
+
+The current file was generated by `scripts/make-resume-pdf.mjs` from the resume text, because only the `.docx`'s extracted text was available. It is a clean one-page Helvetica layout, but if you want the exact Word formatting, export your `.docx` to PDF and overwrite `public/resume.pdf`. To regenerate after editing the text:
+
+```bash
+node scripts/make-resume-pdf.mjs
+```
+
+### 7. Contact form
+
+Out of the box the form validates input, then opens the visitor's email client with everything pre-filled. That is intentional: GitHub Pages is static, so a form cannot send mail on its own.
+
+To collect submissions without an email client, create a free [Formspree](https://formspree.io) (or Getform, Basin, Web3Forms) form and set:
+
+```js
+// src/data/profile.js
+contactEndpoint: "https://formspree.io/f/your-form-id",
+```
+
+The form then `POST`s JSON to that endpoint and shows success/error states. No key is exposed beyond the public form ID.
+
+### 8. Colours and typography, `src/index.css`
+
+All design tokens live in the `@theme` block:
+
+```css
+@theme {
+  --color-ink-950: #05060a;      /* page background */
+  --color-accent-blue: #4f7cff;
+  --color-accent-violet: #a855f7;
+  --color-accent-cyan: #22d3ee;
+  --font-display: "Space Grotesk Variable", …;
+}
+```
+
+Change those values and the whole site follows. Reusable classes (`.glass-panel`, `.btn-primary`, `.field`, `.pill`, `.accent-gradient`) are defined just below in `@layer components`.
+
+---
+
+## Deploying to GitHub Pages
+
+### Step 1, create the repository
+
+**Option A: project site** (recommended, URL `https://USERNAME.github.io/REPOSITORY/`)
+
+1. Create a new repository, e.g. `my-portfolio`. Public is required on free GitHub accounts for Pages.
+2. Do **not** initialize it with a README (this project already has one).
+
+**Option B: user site** (URL `https://USERNAME.github.io/`)
+
+Name the repository exactly `USERNAME.github.io`.
+
+### Step 2, push the project
+
+```bash
+git init
+git add .
+git commit -m "Initial portfolio"
+git branch -M main
+git remote add origin https://github.com/USERNAME/REPOSITORY.git
+git push -u origin main
+```
+
+### Step 3, enable GitHub Pages
+
+1. Open the repository → **Settings** → **Pages**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Push to `main` (or run the workflow manually from the **Actions** tab). The included workflow builds and deploys automatically.
+4. Wait for the green check, then open the URL shown in the deployment step.
+
+### How the base path works
+
+Vite needs to know the sub-path it is served from, otherwise assets 404:
+
+| Repository | Served at | Base path |
+| --- | --- | --- |
+| `USERNAME.github.io` | `https://USERNAME.github.io/` | `/` |
+| any other name | `https://USERNAME.github.io/REPOSITORY/` | `/REPOSITORY/` |
+
+The workflow handles this for you. It inspects `github.event.repository.name` and exports `BASE_PATH`, which `vite.config.js` reads:
+
+```js
+const base = process.env.BASE_PATH || "/";
+```
+
+So **`https://USERNAME.github.io/` is your whole account root** (reserved for the `USERNAME.github.io` repository), while **`https://USERNAME.github.io/REPOSITORY/` is one project** at a sub-path. You can host many project sites; only one user site.
+
+To build for Pages locally:
+
+```bash
+# macOS / Linux / Git Bash
+BASE_PATH=/my-portfolio/ npm run build
+
+# Windows PowerShell
+$env:BASE_PATH="/my-portfolio/"; npm run build
+```
+
+### Refresh / deep links
+
+This portfolio is a single page using in-page anchors, so there are no client-side routes to break on refresh. The workflow still copies `dist/index.html` to `dist/404.html`, which makes GitHub Pages serve the app for unknown sub-paths instead of its default 404. That is handy if you later add routing.
+
+### Custom domain
+
+Add a `public/CNAME` file containing your domain (e.g. `example.com`), set the DNS records GitHub asks for, then enter the domain under **Settings → Pages → Custom domain**. With a custom domain the site is served from `/`, so keep `BASE_PATH` at `/`.
+
+---
+
+## Updating the live site
+
+```bash
+# make your edits, then
+git add .
+git commit -m "Update projects"
+git push
+```
+
+The workflow rebuilds and redeploys on every push to `main` (usually under two minutes). No manual upload needed. To preview the exact production output before pushing:
+
+```bash
+npm run build
+npm run preview
+```
+
+---
+
+## Accessibility & performance
+
+- Skip link, `<main>`/`<nav>`/`<header>`/`<footer>` landmarks and one `<h1>` per page.
+- Navigation exposes `aria-current`, the mobile toggle exposes `aria-expanded`/`aria-controls`, and Escape closes it.
+- Form fields have real `<label>`s, `aria-invalid` and `aria-describedby` error text inside a live region.
+- Focus is always visible (`:focus-visible` with a cyan ring).
+- `prefers-reduced-motion` disables looping animations, scroll-triggered reveals and smooth scrolling.
+- Animations use only `transform` and `opacity`; the background uses two or three blurred blobs, no particle systems.
+- Fonts are self-hosted and subset by Fontsource (no external requests, no layout shift from a third-party CDN).
+- Images declare `width`/`height` and lazy-load below the fold.
+
+---
+
+## License
+
+MIT. Use it, adapt it, make it yours. Attribution appreciated but not required.

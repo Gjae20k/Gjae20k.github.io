@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens (Tailwind v4 CSS-first configuration)                */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink-950: #05060a;
+  --color-ink-900: #080a12;
+  --color-ink-850: #0b0e18;
+  --color-ink-800: #10141f;
+  --color-ink-700: #171d2a;
+  --color-line: #1f2634;
+
+  --color-accent-blue: #4f7cff;
+  --color-accent-violet: #a855f7;
+  --color-accent-cyan: #22d3ee;
+
+  --radius-4xl: 2rem;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                              */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink-950);
+    color: #a1a1aa;
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: #f4f4f5;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent-violet) 45%, transparent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-cyan);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Images never overflow their containers */
+  img,
+  svg {
+    max-width: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Reusable pieces                                                   */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section-shell {
+    @apply relative scroll-mt-24 py-20 sm:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.28em] text-accent-cyan/80;
+  }
+
+  .glass-panel {
+    @apply rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur-xl;
+  }
+
+  .text-gradient {
+    @apply bg-linear-to-br from-white via-white to-white/45 bg-clip-text text-transparent;
+  }
+
+  .accent-gradient {
+    @apply bg-linear-to-r from-accent-blue via-accent-violet to-accent-cyan bg-clip-text text-transparent;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] tracking-wide text-zinc-400;
+  }
+
+  .btn,
+  .btn-primary,
+  .btn-ghost {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition duration-300 ease-out;
+  }
+
+  .btn-primary {
+    @apply relative bg-linear-to-r from-accent-blue via-[#6d5bff] to-accent-violet text-white shadow-[0_18px_45px_-18px_rgba(109,91,255,0.9)] hover:-translate-y-0.5 hover:shadow-[0_24px_60px_-18px_rgba(109,91,255,1)];
+  }
+
+  .btn-ghost {
+    @apply border border-white/15 bg-white/[0.03] text-zinc-200 backdrop-blur hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.07] hover:text-white;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-ink-900/80 px-4 py-3 text-sm text-zinc-100 transition placeholder:text-zinc-600 focus:border-accent-blue/60 focus:bg-ink-900 focus:outline-none;
+  }
+
+  .field-invalid {
+    @apply border-rose-400/70 focus:border-rose-400;
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Ambient motion (transform/opacity only)                           */
+/* ------------------------------------------------------------------ */
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, -5%, 0) scale(1.12);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-5%, 4%, 0) scale(0.95);
+  }
+}
+
+.fx-blob-a {
+  animation: drift-a 28s ease-in-out infinite;
+}
+
+.fx-blob-b {
+  animation: drift-b 34s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-blob-a,
+  .fx-blob-b {
+    animation: none !important;
+  }
+}
